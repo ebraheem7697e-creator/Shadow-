@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>💖 LovePulse 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    direction: rtl;
+    text-align:center;
+    background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+    overflow-x:hidden;
+}
+
+/* قلوب متحركة */
+.heart{
+    position:fixed;
+    top:-10px;
+    color:white;
+    animation:fall 6s linear infinite;
+    font-size:20px;
+}
+@keyframes fall{
+    to{transform:translateY(110vh);}
+}
+
+.page{
+    display:none;
+    min-height:100vh;
+    padding:20px;
+}
+
+.active{display:block;}
+
+.card{
+    background:rgba(255,255,255,0.9);
+    max-width:500px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+button{
+    padding:12px 18px;
+    margin:8px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.btn{
+    background:#ff4d6d;
+    color:white;
+}
+
+.option{
+    display:block;
+    width:90%;
+    margin:10px auto;
+    background:white;
+}
+
+#runawayBtn{
+    position:absolute;
+    background:red;
+    color:white;
+    transition:0.15s;
+}
+
+/* رسالة النهاية */
+#finalText{
+    font-size:18px;
+    white-space:pre-wrap;
+    border-right:2px solid #ff4d6d;
+    overflow:hidden;
+    animation:typing 6s steps(80,end) forwards, blink .7s infinite;
+}
+
+@keyframes typing{
+    from{width:0}
+    to{width:100%}
+}
+@keyframes blink{
+    50%{border-color:transparent}
+}
+
+#whatsappBtn{
+    background:#25D366;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+/* قلوب */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},250);
+</script>
+
+<!-- الصفحة 0 -->
+<div id="p0" class="page active">
+<div class="card">
+<h2>💖 LovePulse 💖</h2>
+<p>هل تريد الدخول؟</p>
+
+<button class="btn" onclick="start()">💖 دخول</button>
+<button id="runawayBtn">😞 خروج</button>
+
+<br><br>
+
+<a id="waLink" target="_blank">
+<button id="whatsappBtn">📩 فتح على واتساب</button>
+</a>
+
+</div>
+</div>
+
+<!-- بداية بسيطة -->
+<div id="p1" class="page">
+<div class="card">
+<h3>جاهزة تبدأي؟ 🥺💖</h3>
+<button class="btn" onclick="next()">يلا 💫</button>
+</div>
+</div>
+
+<!-- النهاية -->
+<div id="p2" class="page">
+<div class="card">
+<h2>💖 رسالة خاصة 💖</h2>
+
+<div id="finalText">
+أنا مش عايز حاجة غير إنك تكوني بخير 💖  
+وجودك فارق معايا جدًا...  
+وكل لحظة معاكي ليها معنى مختلف 🥺💫  
+</div>
+
+</div>
+</div>
+
+<script>
+let page=0;
+
+function show(p){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+document.getElementById("p"+p).classList.add("active");
+page=p;
+}
+
+function start(){
+show(1);
+}
+
+function next(){
+show(2);
+}
+
+/* زر خروج بيهرب */
+let btn=document.getElementById("runawayBtn");
+btn.addEventListener("mouseover",()=>{
+btn.style.top=Math.random()*80+"%";
+btn.style.left=Math.random()*80+"%";
+});
+
+/* واتساب */
+let phone = "201000000000"; // 🔴 حط رقمك هنا
+let msg = "شوفي الموقع ده 💖 https://yourusername.github.io/lovepulse/";
+
+document.getElementById("waLink").href =
+"https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+
+</script>
+
+</body>
+</html>
